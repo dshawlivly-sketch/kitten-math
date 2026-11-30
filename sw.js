@@ -1,5 +1,5 @@
 /* Offline support: network first (so updates always show up), cache as a fallback. */
-const CACHE = 'kitten-math-v1';
+const CACHE = 'kitten-math-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {

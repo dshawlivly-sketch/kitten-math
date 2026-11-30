@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>Kitten Math Village</title>
-  <meta name="description" content="A cozy math-practice game for Unit 6: Multiplication Strategies with Multi-Digit Numbers.">
+  <meta name="description" content="A cozy math-practice game for Reveal Math Grade 4, Units 6 and 7: multi-digit multiplication and division strategies.">
   <meta name="theme-color" content="#9fd6f5">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -26,7 +26,7 @@
       <img class="title-hero sprite-bob" src="assets/sprites/hero/showcase.webp" alt="">
       <div class="title-card">
         <div class="logo"><span class="logo-top">Kitten Math</span><span class="logo-main">Village</span></div>
-        <p class="tagline">Multiplication Strategies · Unit 6 Practice</p>
+        <p class="tagline">Multiplication &amp; Division · Units 6 and 7</p>
         <label class="name-row">
           <span>Player name</span>
           <input id="name-input" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Your name">
@@ -44,12 +44,14 @@
   <section id="map" class="screen">
     <header class="topbar">
       <button class="iconbtn" data-go="title" aria-label="Back to title">←</button>
-      <h1 class="bar-title">Snowflake Village</h1>
+      <div id="world-tabs" class="tabs" role="tablist" aria-label="Choose a unit"></div>
+      <span class="spacer"></span>
       <button class="iconbtn sound-btn" aria-label="Sound">🔊</button>
-      <button id="shelf-btn" class="btn btn-small">🏆 Trophies <span id="trophy-count"></span></button>
+      <button id="closet-btn" class="btn btn-small btn-ghost">🎀 Closet</button>
+      <button id="shelf-btn" class="btn btn-small">🏆 <span id="trophy-count"></span></button>
     </header>
     <div class="map-scroll">
-      <p id="map-greeting" class="signpost"></p>
+      <div class="map-head"><div id="map-doll"></div><p id="map-greeting" class="signpost"></p></div>
       <div id="stops" class="stops"></div>
     </div>
   </section>
@@ -154,6 +156,7 @@
       <p id="result-text" class="result-text"></p>
       <div class="result-btns">
         <button id="result-again" class="btn btn-ghost">Play again</button>
+        <button id="result-closet" class="btn">🎀 Try it on</button>
         <button id="result-map" class="btn btn-big">Back to village</button>
       </div>
     </div>
@@ -172,10 +175,31 @@
     </div>
   </section>
 
+  <!-- ───────── Closet (outfits + mix & match accessories) ───────── -->
+  <section id="closet" class="screen">
+    <header class="topbar">
+      <button class="iconbtn" data-go="map" aria-label="Back to village">←</button>
+      <h1 class="bar-title">Closet · Mix &amp; Match</h1>
+      <span id="closet-count" class="bar-note"></span>
+    </header>
+    <div class="closet-body">
+      <div class="closet-left">
+        <div id="closet-doll"></div>
+        <div id="outfits" class="outfits"></div>
+      </div>
+      <div class="closet-right">
+        <p class="signpost">Finish a Unit 7 lesson to unlock each accessory. Tap one to wear it!</p>
+        <div id="acc-grid" class="acc-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="snow" aria-hidden="true"></div>
   <canvas id="confetti" aria-hidden="true"></canvas>
 </div>
 
 <script src="js/questions.js"></script>
+<script src="js/questions7.js"></script>
 <script src="js/sketchpad.js"></script>
 <script src="js/app.js"></script>
 </body>

@@ -16,6 +16,40 @@
     llama: { name: 'Ms. Lulu', color: '#26795a' },
     kitten: { name: 'Professor Mittens', color: '#7a5cc0' },
     coach: { name: 'Coach', color: '#3b6fd6' },
+    capybara: { name: 'Cocoa', color: '#a34a1c' },
+    bunny: { name: 'Holly', color: '#b82a45' },
+  };
+
+  /* ───────── Worlds ───────── */
+  const WORLDS = {
+    u6: { tab: 'Unit 6', name: 'Snowflake Village', unit: 'Unit 6 · Multiplication' },
+    u7: { tab: 'Unit 7 🎄', name: 'Jingle Bell Village', unit: 'Unit 7 · Division', theme: 'xmas' },
+  };
+
+  /* ───────── Mix & match accessories: one unlocks after each Unit 7 lesson ───────── */
+  const ACCESSORIES = [
+    { id: 'candy_cane', name: 'Candy Cane', slot: 'hand', level: 'u7l1' },
+    { id: 'scarf', name: 'Winter Scarf', slot: 'neck', level: 'u7l2' },
+    { id: 'gift', name: 'Gift Box', slot: 'hand', level: 'u7l3' },
+    { id: 'reindeer', name: 'Reindeer Headband', slot: 'head', level: 'u7l4' },
+    { id: 'pompoms', name: 'Pom-Poms', slot: 'hand', level: 'u7l5' },
+    { id: 'wreath', name: 'Wreath', slot: 'hand', level: 'u7l6' },
+    { id: 'capelet', name: 'Festive Capelet', slot: 'neck', level: 'u7l7' },
+    { id: 'santa_hat', name: 'Santa Hat', slot: 'head', level: 'u7l8' },
+  ];
+  const accById = (id) => ACCESSORIES.find((a) => a.id === id);
+  const accSprite = (id) => sprite('hero_festive', 'acc_' + id);
+  /* Where each accessory sits on the dress-up doll, in % of the doll box (x, y = top-left; w = width). */
+  const DOLL = {
+    hero: {
+      santa_hat: { x: 12, y: 5, w: 78 }, reindeer: { x: 21, y: -4, w: 58 },
+      scarf: { x: 30, y: 49, w: 40 }, capelet: { x: 22, y: 48, w: 56 },
+      candy_cane: { x: 70, y: 52, w: 24 }, gift: { x: 66, y: 58, w: 30 }, pompoms: { x: 60, y: 60, w: 42 }, wreath: { x: 66, y: 56, w: 32 },
+    },
+    hero_festive: {
+      reindeer: { x: 22, y: -8, w: 56 }, scarf: { x: 32, y: 47, w: 36 },
+      candy_cane: { x: 71, y: 52, w: 23 }, gift: { x: 67, y: 58, w: 29 }, pompoms: { x: 61, y: 60, w: 40 }, wreath: { x: 67, y: 56, w: 31 },
+    },
   };
 
   /* ───────── Levels ───────── */
@@ -75,12 +109,113 @@
         ['cheer', `Take your time, show your work on the sketchpad, and tap me if you get stuck. Play ball!`],
       ],
     },
+    /* ── Unit 7 · Jingle Bell Village ── */
+    {
+      id: 'u7l1', world: 'u7', lesson: '7-1', host: 'capybara', place: 'Candy Cane Lane', topic: 'Divide Multiples of 10, 100 & 1,000', reward: 'candy_cane',
+      intro: [
+        ['talk', `Happy holidays, {name}! I'm Cocoa. Welcome to Jingle Bell Village, where we <b>divide</b> big numbers using little facts.`],
+        ['point', `In <b>24 ÷ 3 = 8</b>, 24 is the <b>dividend</b>, 3 is the <b>divisor</b>, and 8 is the <b>quotient</b>.`],
+        ['read', `Now try <b>2,400 ÷ 3</b>. That's 24 <b>hundreds</b> ÷ 3 = 8 hundreds. So 2,400 ÷ 3 = <b>800</b>!`],
+        ['think', `Watch out for sneaky zeros. In 4,000 ÷ 5, the fact is 40 ÷ 5 = 8. That's 40 hundreds ÷ 5 = 8 hundreds = <b>800</b>, not 8,000.`],
+        ['cheer', `Find the basic fact, then think tens, hundreds, or thousands. Let's go!`],
+      ],
+    },
+    {
+      id: 'u7l2', world: 'u7', lesson: '7-2', host: 'capybara', place: 'Cocoa Café', topic: 'Estimate Quotients', reward: 'scarf',
+      intro: [
+        ['talk', `Welcome to my café, {name}! When a story says “<b>about</b> how many,” we can <b>estimate</b> the quotient.`],
+        ['point', `Use a <b>compatible number</b>: one that is close to the dividend and easy to divide with a basic fact.`],
+        ['read', `For <b>3,358 ÷ 7</b>: 3,358 is close to <b>3,500</b>, and 3,500 ÷ 7 = <b>500</b>. So the quotient is about 500.`],
+        ['think', `You can also find a <b>range</b>. 2,800 ÷ 7 = 400 and 3,500 ÷ 7 = 500, so 3,358 ÷ 7 is between 400 and 500.`],
+        ['cheer', `Think of basic facts for the divisor, then pick the closest one. Cocoa time!`],
+      ],
+    },
+    {
+      id: 'u7l3', world: 'u7', lesson: '7-3', host: 'capybara', place: 'Cookie Kitchen', topic: 'Find Equal Shares', reward: 'gift',
+      intro: [
+        ['talk', `Cookie time, {name}! Dividing means making <b>equal shares</b> — everyone gets the same amount.`],
+        ['point', `Say we share <b>42</b> cookies among <b>3</b> plates. First give every plate <b>10</b>. That uses 30 cookies.`],
+        ['read', `There are 12 left. 12 ÷ 3 = 4 more for each plate. So each plate gets 10 + 4 = <b>14</b>. 42 ÷ 3 = 14!`],
+        ['think', `You can always check with multiplication: 3 × 14 = 42. ✔`],
+        ['cheer', `Draw counters on your sketchpad if it helps. Let's share!`],
+      ],
+    },
+    {
+      id: 'u7l4', world: 'u7', lesson: '7-4', host: 'capybara', place: 'Toy Workshop', topic: 'Partial Quotients', reward: 'reindeer',
+      intro: [
+        ['talk', `In the workshop we divide bigger numbers in easy chunks, {name}. It's called <b>partial quotients</b>.`],
+        ['point', `For <b>105 ÷ 5</b>, ask: how many 5s are in 105? Start with an easy chunk: 5 × <b>20</b> = 100.`],
+        ['read', `105 − 100 = 5 left. One more 5 fits: 5 × <b>1</b> = 5. Now nothing is left.`],
+        ['think', `Add the partial quotients: 20 + 1 = <b>21</b>. So 105 ÷ 5 = 21.`],
+        ['cheer', `Subtract a chunk, write its partial quotient, repeat, then add. You've got this!`],
+      ],
+    },
+    {
+      id: 'u7check', world: 'u7', review: true, host: 'capybara', place: "Cocoa's Check-Up", topic: 'Review · Lessons 7-1 to 7-4',
+      trophy: 'Workshop Trophy', trophySprite: 'capybara',
+      intro: [
+        ['talk', `Halfway there, {name}! Time for a check-up on everything from my four shops.`],
+        ['point', `You'll see multiples of 10, 100, and 1,000, estimates, equal shares, and partial quotients.`],
+        ['cheer', `Finish the check-up and my Workshop Trophy is yours!`],
+      ],
+    },
+    {
+      id: 'u7l5', world: 'u7', lesson: '7-5', host: 'bunny', place: 'Wrapping Station', topic: 'Divide 4-Digit Dividends', reward: 'pompoms',
+      intro: [
+        ['talk', `Hi, {name}! I'm Holly. At my wrapping station we divide really big numbers — with the same partial quotients you know.`],
+        ['point', `For <b>1,550 ÷ 5</b>, think: how many 5s are in 1,550? A big chunk first: 5 × <b>300</b> = 1,500.`],
+        ['read', `1,550 − 1,500 = 50 left. Then 5 × <b>10</b> = 50. Nothing left!`],
+        ['think', `Add the partial quotients: 300 + 10 = <b>310</b>. An area model shows the same thing with boxes.`],
+        ['cheer', `Start with hundreds or thousands, then tens, then ones. Let's wrap it up!`],
+      ],
+    },
+    {
+      id: 'u7l6', world: 'u7', lesson: '7-6', host: 'bunny', place: 'Stocking Shop', topic: 'Understand Remainders', reward: 'wreath',
+      intro: [
+        ['talk', `Sometimes things don't divide evenly, {name}. What's left over is called the <b>remainder</b>.`],
+        ['point', `Try <b>235 ÷ 8</b>. 8 × 20 = 160, leaving 75. Then 8 × 9 = 72, leaving <b>3</b>.`],
+        ['read', `3 is smaller than 8, so we can't make another group. We write <b>235 ÷ 8 = 29 R3</b>.`],
+        ['think', `The remainder is <b>always less than the divisor</b>. If it isn't, another group still fits!`],
+        ['cheer', `Divide with partial quotients and watch what's left at the end. Here we go!`],
+      ],
+    },
+    {
+      id: 'u7l7', world: 'u7', lesson: '7-7', host: 'bunny', place: 'Sleigh Garage', topic: 'Make Sense of a Remainder', reward: 'capelet',
+      intro: [
+        ['talk', `Here's a tricky one, {name}: the remainder can mean different things. It depends on the <b>question</b>.`],
+        ['point', `98 scissors, 4 in a box. How many boxes can I <b>fill</b>? 98 ÷ 4 = 24 R2 → <b>24</b>. The extras are ignored.`],
+        ['read', `How many are <b>left over</b>? Then the remainder <b>is</b> the answer: 2.`],
+        ['think', `251 markers, 8 in a case. How many cases to hold them <b>all</b>? 31 R3 → the extras need a case too, so <b>32</b>.`],
+        ['cheer', `Always read the question again after you divide. What do the leftovers mean?`],
+      ],
+    },
+    {
+      id: 'u7l8', world: 'u7', lesson: '7-8', host: 'bunny', place: 'North Pole Post Office', topic: 'Multi-Step Problems', reward: 'santa_hat',
+      intro: [
+        ['talk', `Last stop, {name}! Some stories need <b>more than one step</b> before you can answer.`],
+        ['point', `Kim had 124 roses and gave away 18. She puts 6 in each bouquet. How many bouquets? First: 124 − 18 = <b>106</b> roses.`],
+        ['read', `Then divide: 106 ÷ 6 = <b>17 R4</b>. She can make 17 bouquets, with 4 roses left.`],
+        ['think', `Make a plan: what do I need to know first? Then which operation answers each part?`],
+        ['cheer', `Write each step on your sketchpad. One step at a time!`],
+      ],
+    },
+    {
+      id: 'u7final', world: 'u7', review: true, host: 'bunny', place: 'Christmas Eve Parade', topic: 'Unit 7 Review',
+      trophy: 'Christmas Eve Trophy', trophySprite: 'bunny',
+      intro: [
+        ['talk', `It's the Christmas Eve Parade, {name}! This round mixes everything from Unit 7, just like your test.`],
+        ['point', `Read each story carefully. Decide: estimate or exact? Is there a remainder — and what does it mean?`],
+        ['cheer', `Show your work on the sketchpad, and tap Coach if you get stuck. Let's shine!`],
+      ],
+    },
   ];
+  LEVELS.forEach((l) => { l.world = l.world || 'u6'; });
   const levelById = (id) => LEVELS.find((l) => l.id === id);
+  const TROPHY_LEVELS = LEVELS.filter((l) => l.trophy);
 
   /* ───────── Saved progress ───────── */
   const STORE = 'kittenMathVillage.v1';
-  let save = { name: '', sound: true, levels: {}, rounds: {} };
+  let save = { name: '', sound: true, levels: {}, rounds: {}, world: 'u6', outfit: 'softball', festive: false, wear: {} };
   try { save = Object.assign(save, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) { /* private mode */ }
   const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(save)); } catch (e) { /* ignore */ } };
   /** Remember an unfinished round so it can be picked up later, even after closing the app. */
@@ -131,19 +266,47 @@
     $$('.screen').forEach((s) => s.classList.toggle('active', s.id === id));
     if (id === 'map') renderMap();
     if (id === 'shelf') renderShelf();
+    if (id === 'closet') renderCloset();
   }
 
+  /** The hero wears whichever outfit is picked in the closet; the festive sheet has a few different poses. */
+  const FESTIVE_POSES = { oops: 'think', talk: 'wave', read: 'present' };
+  function poseSrc(who, pose) {
+    if (who === 'hero' && save.outfit === 'festive') return sprite('hero_festive', FESTIVE_POSES[pose] || pose);
+    return sprite(who, pose);
+  }
   function setPose(img, who, pose) {
     img.dataset.who = who;
     img.dataset.pose = pose;
-    img.src = sprite(who, pose);
+    img.src = poseSrc(who, pose);
+  }
+
+  function setWorld(id) {
+    save.world = WORLDS[id] ? id : 'u6';
+    document.body.classList.toggle('xmas', WORLDS[save.world].theme === 'xmas');
+    if (save.world === 'u7' && !save.festive) {   // first visit: the festive outfit is a gift
+      save.festive = true;
+      save.outfit = 'festive';
+    }
+    persist();
+  }
+
+  /** The dress-up doll: hero front view plus whatever accessories she has on. */
+  function dollHtml() {
+    const base = save.outfit === 'festive' ? 'hero_festive' : 'hero';
+    const layers = ['neck', 'hand', 'head'].map((slot) => {
+      const id = save.wear && save.wear[slot];
+      const p = id && save.levels[accById(id).level] && DOLL[base][id];
+      return p ? `<img class="doll-acc" style="left:${p.x}%;top:${p.y}%;width:${p.w}%" src="${accSprite(id)}" alt="">` : '';
+    }).join('');
+    return `<div class="doll doll-${base}"><img class="doll-base" src="${sprite(base, 'turn_front')}" alt="">${layers}</div>`;
   }
 
   function preload(who) {
     ['idle', 'talk', 'point', 'think', 'read', 'cheer', 'victory', 'oops', 'explain',
       'cele1', 'cele2', 'cele3', 'cele4', 'cele5', 'cele6'].forEach((p) => {
       if (p === 'explain' && who !== 'coach') return;
-      new Image().src = sprite(who, p);
+      new Image().src = poseSrc(who, p);
     });
   }
 
@@ -214,17 +377,28 @@
 
   /* ───────── Map ───────── */
   function renderMap() {
-    const earned = LEVELS.filter((l) => save.levels[l.id]).length;
-    $('#trophy-count').textContent = `${earned}/${LEVELS.length}`;
-    $('#map-greeting').innerHTML = earned === LEVELS.length
-      ? `You collected every trophy, ${playerName()}! Keep practicing to earn 3 stars everywhere. ⭐`
-      : `Hi, ${playerName()}! Visit each friend to practice for your Unit 6 test and collect their trophy.`;
-    $('#stops').innerHTML = LEVELS.map((l, i) => {
+    const world = WORLDS[save.world] ? save.world : 'u6';
+    const levels = LEVELS.filter((l) => l.world === world);
+    const earned = TROPHY_LEVELS.filter((l) => save.levels[l.id]).length;
+    const doneHere = levels.filter((l) => save.levels[l.id]).length;
+    $('#trophy-count').textContent = `${earned}/${TROPHY_LEVELS.length}`;
+    $('#world-tabs').innerHTML = Object.keys(WORLDS).map((w) =>
+      `<button class="tab${w === world ? ' active' : ''}" data-world="${w}">${WORLDS[w].tab}</button>`).join('');
+    $('#map-doll').innerHTML = world === 'u7' ? dollHtml() : '';
+    $('#map-greeting').innerHTML = `<b>${WORLDS[world].name}</b> · ${WORLDS[world].unit}<br>` + (
+      doneHere === levels.length ? `You finished every stop, ${playerName()}! Keep practicing to earn 3 stars everywhere. ⭐`
+        : world === 'u7' ? `Hi, ${playerName()}! Each lesson unlocks a new accessory for your closet. The two reviews win trophies!`
+          : `Hi, ${playerName()}! Visit each friend to practice for your Unit 6 test and collect their trophy.`);
+    let n = 0;
+    $('#stops').className = `stops stops-${world}`;
+    $('#stops').innerHTML = levels.map((l, i) => {
       const done = save.levels[l.id];
       const who = l.trophySprite || l.host;
-      const face = l.id === 'champ' ? sprite('hero', 'victory') : sprite(l.host, 'idle');
-      return `<button class="stop stop-${l.id}" data-level="${l.id}" style="--tag:${CAST[l.id === 'champ' ? 'hero' : l.host].color}">
-        <span class="stop-num">${i + 1}</span>
+      const face = l.id === 'champ' ? poseSrc('hero', 'victory') : sprite(l.host, l.review ? 'cheer' : 'idle');
+      const prize = l.reward ? accSprite(l.reward) : sprite(who, 'trophy_front');
+      const label = l.review || l.id === 'champ' ? '★' : l.lesson || ++n;
+      return `<button class="stop stop-${l.id}${l.review ? ' stop-review' : ''}" data-level="${l.id}" style="--tag:${CAST[l.id === 'champ' ? 'hero' : l.host].color}">
+        <span class="stop-num${String(label).length > 1 ? ' wide' : ''}">${label}</span>
         <img class="stop-host sprite-bob" style="animation-delay:${-i * 0.6}s" src="${face}" alt="">
         <span class="stop-info">
           <span class="stop-place">${l.place}</span>
@@ -232,10 +406,18 @@
           ${savedRound(l.id) ? `<span class="chip resume">▶ Continue · question ${Math.min(savedRound(l.id).i + 1, savedRound(l.id).questions.length)} of ${savedRound(l.id).questions.length}</span>` : ''}
           <span class="stars">${starsHtml(done ? done.stars : 0)}</span>
         </span>
-        <img class="stop-trophy${done ? '' : ' locked'}" src="${sprite(who, 'trophy_front')}" alt="${done ? 'Trophy earned' : 'Trophy not earned yet'}">
+        <img class="stop-trophy${l.reward ? ' stop-acc' : ''}${done ? '' : ' locked'}" src="${prize}" alt="${done ? 'Prize earned' : 'Prize not earned yet'}">
       </button>`;
     }).join('');
   }
+  $('#world-tabs').addEventListener('click', (e) => {
+    const t = e.target.closest('.tab');
+    if (!t) return;
+    sfx.tap();
+    setWorld(t.dataset.world);
+    renderMap();
+    $('.map-scroll').scrollTop = 0;
+  });
   $('#stops').addEventListener('click', (e) => {
     const b = e.target.closest('.stop');
     if (!b) return;
@@ -309,7 +491,7 @@
 
   function renderQuestion() {
     const q = quiz.questions[quiz.i];
-    Object.assign(quiz, { tries: 0, hintTier: 0, locked: false, value: '', field: 0 });
+    Object.assign(quiz, { tries: 0, hintTier: 0, locked: false, value: '', field: 0, fields: null, fieldOk: null });
     saveRound(quiz.i);
     renderProgress();
     closeCoach();
@@ -331,6 +513,8 @@
     setTimeout(() => { if (quiz && quiz.questions[quiz.i] === q && !quiz.locked) setPose(hostImg, host, 'idle'); }, 1400);
 
     keypad.classList.toggle('off', q.kind === 'mc');
+    $('#quiz').classList.toggle('mc-mode', q.kind === 'mc');
+    $('#q-text').classList.toggle('long', q.text.replace(/<[^>]+>/g, '').length > 190);
     if (q.kind === 'mc') {
       answerArea.innerHTML = `<div class="choices">${q.choices.map((c, i) =>
         `<button class="choice" data-i="${i}">${c}</button>`).join('')}</div>`;
@@ -346,6 +530,11 @@
         </div>
         <div class="area-total"><span>Add them up:<br><b>${q.a} × ${q.b} =</b></span><button class="cell total" data-f="4"></button></div>
       </div>`;
+      selectField(0);
+    } else if (q.kind === 'fields') {
+      quiz.fields = q.want.map(() => '');
+      quiz.fieldOk = q.want.map(() => false);
+      answerArea.innerHTML = `<div class="fields">${q.html.replace(/\[\[(\d+)\]\]/g, (m, f) => `<button class="cell" data-f="${f}"></button>`)}</div>`;
       selectField(0);
     } else {
       answerArea.innerHTML = `<div class="display" id="display"><span class="display-label">Your answer</span><span class="display-val" id="display-val"></span></div>`;
@@ -378,7 +567,7 @@
     const q = quiz.questions[quiz.i];
     if (k === 'ok') return check();
     sfx.key();
-    if (q.kind === 'area') {
+    if (quiz.fields) {
       const f = quiz.field;
       if (quiz.fieldOk[f]) return;
       if (k === 'del') quiz.fields[f] = quiz.fields[f].slice(0, -1);
@@ -407,9 +596,9 @@
 
   function check() {
     const q = quiz.questions[quiz.i];
-    if (q.kind === 'area') {
+    if (quiz.fields) {
       if (quiz.fields.every((f) => f === '')) return toast('Tap a box and type a number first.');
-      const want = q.cells.concat([q.answer]);
+      const want = q.kind === 'area' ? q.cells.concat([q.answer]) : q.want;
       let allOk = true, firstBad = -1;
       want.forEach((w, f) => {
         const ok = quiz.fields[f] !== '' && Number(quiz.fields[f]) === w;
@@ -585,9 +774,13 @@
     persist();
 
     const who = level.trophySprite || level.host;
-    $('#result-title').textContent = isNew ? 'You earned a trophy!' : 'Round complete!';
-    $('#result-trophy').src = sprite(who, 'trophy_front');
-    $('#result-trophy-name').textContent = level.trophy;
+    const acc = level.reward ? accById(level.reward) : null;
+    $('#result-title').textContent = !isNew ? 'Round complete!' : acc ? 'New accessory unlocked!' : 'You earned a trophy!';
+    $('#result-trophy').src = acc ? accSprite(acc.id) : sprite(who, 'trophy_front');
+    $('#result-trophy').classList.toggle('acc', !!acc);
+    $('#result-trophy-name').textContent = acc ? acc.name : level.trophy;
+    $('#result-closet').style.display = acc ? '' : 'none';
+    if (acc && isNew) { save.wear = save.wear || {}; save.wear[acc.slot] = acc.id; persist(); }   // put it on right away
     $('#result-stars').innerHTML = starsHtml(stars);
     $('#result-text').innerHTML =
       `You solved <b>${firstTry} of ${total}</b> on the first try, ${playerName()}. ` +
@@ -600,7 +793,7 @@
     sfx.fanfare();
     confetti(160);
     setTimeout(() => confetti(120), 700);
-    spin($('#result-trophy'), who);
+    if (acc) clearInterval(spinTimer); else spin($('#result-trophy'), who);
     const loop = async () => {
       while ($('#result').classList.contains('active')) {
         await celebrate($('#result-hero'), 'hero', 'victory');
@@ -612,10 +805,53 @@
   }
   $('#result-again').addEventListener('click', () => { clearInterval(spinTimer); celeToken++; startQuiz(quiz.level.id); });
   $('#result-map').addEventListener('click', () => { clearInterval(spinTimer); celeToken++; quiz = null; show('map'); });
+  $('#result-closet').addEventListener('click', () => { clearInterval(spinTimer); celeToken++; quiz = null; sfx.tap(); show('closet'); });
+
+  /* ───────── Closet: outfits + mix & match accessories ───────── */
+  function renderCloset() {
+    save.wear = save.wear || {};
+    const unlocked = ACCESSORIES.filter((a) => save.levels[a.level]).length;
+    $('#closet-doll').innerHTML = dollHtml();
+    $('#closet-count').textContent = `${unlocked} of ${ACCESSORIES.length} accessories unlocked`;
+    $('#outfits').innerHTML = [['softball', 'Softball uniform', 'hero'], ['festive', 'Festive dress', 'hero_festive']].map(([id, label, who]) => {
+      const locked = id === 'festive' && !save.festive;
+      return `<button class="outfit${save.outfit === id ? ' active' : ''}${locked ? ' locked' : ''}" data-outfit="${id}">
+        <img src="${sprite(who, 'face_happy')}" alt=""><span>${locked ? 'Visit Jingle Bell Village' : label}</span></button>`;
+    }).join('');
+    $('#acc-grid').innerHTML = ACCESSORIES.map((a) => {
+      const open = !!save.levels[a.level];
+      const on = open && save.wear[a.slot] === a.id;
+      const builtIn = open && save.outfit === 'festive' && !DOLL.hero_festive[a.id];
+      const l = levelById(a.level);
+      return `<button class="acc-card${open ? '' : ' locked'}${on ? ' on' : ''}" data-acc="${a.id}">
+        <img src="${accSprite(a.id)}" alt="">
+        <span class="acc-name">${open ? a.name : '???'}</span>
+        <span class="acc-how">${!open ? `Finish ${l.place} (${l.lesson})` : builtIn ? 'Part of the festive dress' : on ? 'Wearing it! Tap to take off' : 'Tap to wear'}</span>
+      </button>`;
+    }).join('');
+  }
+  $('#acc-grid').addEventListener('click', (e) => {
+    const card = e.target.closest('.acc-card');
+    if (!card || card.classList.contains('locked')) return;
+    const a = accById(card.dataset.acc);
+    save.wear[a.slot] = save.wear[a.slot] === a.id ? null : a.id;
+    persist();
+    sfx.right();
+    renderCloset();
+  });
+  $('#outfits').addEventListener('click', (e) => {
+    const b = e.target.closest('.outfit');
+    if (!b || b.classList.contains('locked')) return;
+    save.outfit = b.dataset.outfit;
+    persist();
+    sfx.tap();
+    renderCloset();
+  });
+  $('#closet-btn').addEventListener('click', () => { sfx.tap(); show('closet'); });
 
   /* ───────── Trophy shelf ───────── */
   function renderShelf() {
-    $('#shelf-grid').innerHTML = LEVELS.map((l) => {
+    $('#shelf-grid').innerHTML = TROPHY_LEVELS.map((l) => {
       const done = save.levels[l.id];
       const who = l.trophySprite || l.host;
       return `<button class="trophy-card${done ? '' : ' locked'}" data-who="${who}" data-view="0">
@@ -636,9 +872,10 @@
   });
   $('#shelf-btn').addEventListener('click', () => { sfx.tap(); show('shelf'); });
   $('#reset-btn').addEventListener('click', () => {
-    if (!confirm('Start over? This clears all trophies and stars.')) return;
+    if (!confirm('Start over? This clears all trophies, stars and accessories.')) return;
     save.levels = {};
     save.rounds = {};
+    save.wear = {};
     persist();
     renderShelf();
   });
@@ -652,6 +889,7 @@
     sfx.tap();
   }));
   syncSound();
+  setWorld(save.world);
 
   // iPad niceties: no pinch-zoom, no double-tap zoom, no rubber-band scrolling of the page
   document.addEventListener('gesturestart', (e) => e.preventDefault());

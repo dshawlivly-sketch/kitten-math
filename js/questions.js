@@ -559,9 +559,12 @@
   };
 
   window.KM = window.KM || {};
+  // shared helpers so other units (js/questions7.js) can add their own generators
+  window.KM.util = { R, pick, fmt, B, shuffle, mc, BOX };
   window.KM.Questions = {
     build: (levelId, name) => builders[levelId](name),
     retry: (skill, name) => retry[skill](name),
+    register: (moreBuilders, moreRetry) => { Object.assign(builders, moreBuilders); Object.assign(retry, moreRetry); },
     fmt,
   };
 })();
